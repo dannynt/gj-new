@@ -1,347 +1,45 @@
-import { useState, useEffect } from 'react'
-import {
-  Box,
-  Text,
-  VStack,
-  HStack,
-  Button,
-  Heading,
-  Link,
-  Flex,
-  Image,
-} from '@chakra-ui/react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { FiArrowDown, FiMapPin, FiPause, FiPlay } from 'react-icons/fi'
 import { FaGamepad } from 'react-icons/fa'
-
-const MotionBox = motion(Box)
-const MotionText = motion(Text)
-const MotionHeading = motion(Heading)
-
-const GOOGLE_FORM_URL = 'https://forms.gle/RHBXeyshtYZ1kqTX6'
-const TARGET_DATE = new Date('2026-04-17T19:30:00')
-
-const CountdownDigit = ({ value }: { value: string }) => (
-  <AnimatePresence mode="popLayout">
-    <MotionText
-      key={value}
-      initial={{ y: -20, opacity: 0, scale: 0.8 }}
-      animate={{ y: 0, opacity: 1, scale: 1 }}
-      exit={{ y: 20, opacity: 0, scale: 0.8 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      fontSize={{ base: '4xl', md: '6xl', lg: '7xl' }}
-      fontWeight="bold"
-      color="white"
-      fontFamily="'Fredoka One', cursive"
-      lineHeight={1}
-    >
-      {value}
-    </MotionText>
-  </AnimatePresence>
-)
-
-const CountdownUnit = ({
-  value,
-  label,
-  color = '#A9C8E6',
-}: {
-  value: number
-  label: string
-  color?: string
-}) => {
-  const displayValue = String(value).padStart(2, '0')
-
-  return (
-    <VStack spacing={1}>
-      <Box
-        bg="rgba(10, 10, 10, 0.9)"
-        border="2px solid"
-        borderColor={`${color}60`}
-        borderRadius="md"
-        px={{ base: 4, md: 8 }}
-        py={{ base: 3, md: 5 }}
-        minW={{ base: '70px', md: '110px' }}
-      >
-        <HStack spacing={0} justify="center">
-          <CountdownDigit value={displayValue[0]} />
-          <CountdownDigit value={displayValue[1]} />
-        </HStack>
-      </Box>
-      <Text
-        fontSize={{ base: '2xs', md: 'xs' }}
-        color={`${color}99`}
-        fontFamily="'Fredoka One', cursive"
-        letterSpacing="widest"
-        textTransform="uppercase"
-      >
-        {label}
-      </Text>
-    </VStack>
-  )
-}
-
-const ColonSeparator = () => (
-  <MotionBox
-    animate={{ opacity: [1, 0.2, 1] }}
-    transition={{ duration: 1, repeat: Infinity }}
-    pb={{ base: 6, md: 10 }}
-  >
-    <Text
-      fontSize={{ base: '3xl', md: '5xl' }}
-      color="#A9C8E640"
-      fontFamily="'Fredoka One', cursive"
-    >
-      :
-    </Text>
-  </MotionBox>
-)
-
-const AnimatedText = ({
-  text,
-  delay = 0,
-  ...props
-}: {
-  text: string
-  delay?: number
-  [key: string]: unknown
-}) => (
-  <Flex justify="center" flexWrap="wrap">
-    {text.split('').map((char, i) => (
-      <MotionText
-        key={i}
-        initial={{ opacity: 0, y: 30, rotateX: -90 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
-        transition={{
-          duration: 0.4,
-          delay: delay + i * 0.03,
-          ease: 'easeOut',
-        }}
-        {...props}
-      >
-        {char === ' ' ? '\u00A0' : char}
-      </MotionText>
-    ))}
-  </Flex>
-)
-
+import { useLanguage } from '../i18n'
+import RegistrationButton from './RegistrationButton'
+import { EVENT_DATE, EVENT_END } from '../event'
 export default function Hero() {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  })
-
-  useEffect(() => {
-    const calculateTimeLeft = () => {
-      const now = new Date()
-      const difference = TARGET_DATE.getTime() - now.getTime()
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
-        })
-      }
-    }
-    calculateTimeLeft()
-    const timer = setInterval(calculateTimeLeft, 1000)
-    return () => clearInterval(timer)
-  }, [])
-
-  return (
-    <MotionBox
-      id="hero"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      w="full"
-      minH="100vh"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      position="relative"
-      zIndex={1}
-      pt={{ base: 16, md: 16 }}
-      py={{ base: 4, md: 0 }}
-      textAlign="center"
-    >
-      {/* Top tagline */}
-      
-
-      {/* Logo */}
-      <MotionBox
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        my={{ base: 2, md: 4 }}
-      >
-        <Image
-          src="/img/logo.png"
-          alt="Game Jam 2026"
-          w={{ base: '220px', md: '320px', lg: '380px' }}
-          h="auto"
-
-        />
-      </MotionBox>
-      <VStack spacing={0} mb={{ base: 5, md: 0 }}>
-        <MotionBox
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Text
-            fontSize={{ base: 'xs', md: 'sm' }}
-            color="#ffffff"
-            fontFamily="'Fredoka One', cursive"
-            letterSpacing="0.4em"
-            textTransform="uppercase"
-          >
-            TULE JA TEE OMA
-          </Text>
-        </MotionBox>
-        <AnimatedText
-          text="ESIMENE MÄNG!"
-          delay={0.4}
-          fontSize={{ base: 'xl', md: '3xl' }}
-          fontFamily="'Fredoka One', cursive"
-          color="white"
-        />
-      </VStack>
-
-      {/* Date & Location strip */}
-      <MotionBox
-        initial={{ opacity: 0, scaleX: 0 }}
-        animate={{ opacity: 1, scaleX: 1 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-        w="full"
-        maxW="700px"
-        mb={{ base: 6, md: 8 }}
-      >
-        <Box
-          bg="rgba(10, 10, 10, 0.9)"
-          border="2px solid"
-          borderColor="#A9C8E640"
-          borderRadius="md"
-          px={{ base: 6, md: 12 }}
-          py={{ base: 5, md: 6 }}
-        >
-          <HStack justify="center" spacing={{ base: 4, md: 10 }} flexWrap="wrap">
-            <VStack spacing={0}>
-              <MotionHeading
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.0 }}
-                fontSize={{ base: '2xl', md: '3xl' }}
-                color="white"
-                fontFamily="'Fredoka One', cursive"
-                letterSpacing="wider"
-              >
-                17 – 19
-              </MotionHeading>
-              <Text
-                fontSize={{ base: 'lg', md: 'xl' }}
-                color="#A9C8E6"
-                fontFamily="'Fredoka One', cursive"
-              >
-                APRILL
-              </Text>
-            </VStack>
-            <Box
-              w="2px"
-              h="50px"
-              bg="#A9C8E640"
-              display={{ base: 'none', md: 'block' }}
-            />
-            <VStack spacing={0}>
-              <Text
-                fontSize={{ base: 'sm', md: 'md' }}
-                color="white"
-                fontWeight="bold"
-                fontFamily="'Fredoka One', cursive"
-              >
-                DELTA ÕPPEHOONES
-              </Text>
-              <Text fontSize="s" color="white" fontFamily="'Fredoka One', cursive" >
-                Narva mnt 18, Tartu
-              </Text>
-              <Text fontSize="xs" color="#A9C8E680" fontStyle="italic">
-                ja võrgupõhiselt
-              </Text>
-            </VStack>
-          </HStack>
-        </Box>
-      </MotionBox>
-
-      {/* Countdown */}
-      <MotionBox
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1.0 }}
-        mb={{ base: 6, md: 8 }}
-      >
-        <VStack spacing={4}>
-          <Text
-            fontSize={{ base: 'xs', md: 'sm' }}
-            color="#8B8B8B"
-            fontFamily="'Fredoka One', cursive"
-            letterSpacing="0.3em"
-          >
-            ALGUSENI JÄÄNUD
-          </Text>
-          <Flex
-            gap={{ base: 1, md: 4 }}
-            align="flex-start"
-            justify="center"
-            flexWrap="wrap"
-          >
-            <CountdownUnit value={timeLeft.days} label="päeva" />
-            <ColonSeparator />
-            <CountdownUnit value={timeLeft.hours} label="tundi" />
-            <ColonSeparator />
-            <CountdownUnit value={timeLeft.minutes} label="minutit" />
-            <ColonSeparator />
-            <CountdownUnit value={timeLeft.seconds} label="sekundit" />
-          </Flex>
-        </VStack>
-      </MotionBox>
-
-      {/* CTA */}
-      <MotionBox
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        mb={{ base: 8, md: 12 }}
-      >
-        <Button
-          as={Link}
-          href={GOOGLE_FORM_URL}
-          isExternal
-          size="lg"
-          bg="transparent"
-          color="#DB551C"
-          fontFamily="'Fredoka One', cursive"
-          fontSize={{ base: 'md', md: 'lg' }}
-          px={{ base: 8, md: 12 }}
-          py={7}
-          border="2px solid #DB551C"
-          borderRadius="md"
-          position="relative"
-          overflow="hidden"
-          _hover={{
-            bg: '#DB551C',
-            color: 'white',
-            textDecoration: 'none',
-            transform: 'translateY(-2px)',
-          }}
-          _active={{ transform: 'translateY(-1px)' }}
-          transition="all 0.3s"
-          leftIcon={<FaGamepad />}
-        >
-          REGISTREERU
-        </Button>
-      </MotionBox>
-    </MotionBox>
-  )
+  const { t } = useLanguage()
+  const [now, setNow] = useState(Date.now)
+  const [paused, setPaused] = useState(false)
+  const [boop, setBoop] = useState(0)
+  useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer) }, [])
+  useEffect(() => { document.documentElement.classList.toggle('motion-paused', paused); return () => document.documentElement.classList.remove('motion-paused') }, [paused])
+  const diff = Math.max(0, new Date(EVENT_DATE).getTime() - now)
+  const units = [Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60]
+  const labels = [t('päeva', 'days'), t('tundi', 'hours'), t('minutit', 'minutes'), t('sekundit', 'seconds')]
+  return <>
+    <section className="hero" id="hero" aria-labelledby="hero-title">
+      <img className="hero-photo" src="/img/img3.jpg" alt="" fetchPriority="high" />
+      <div className="hero-shade" />
+      <div className="hero-grid wrap">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> UNIVERSITY OF TARTU GAME JAM 2026</p>
+          <h1 id="hero-title"><span>{t('TULE JA TEE OMA', 'COME AND MAKE YOUR')}</span><strong>{t('ESIMENE', 'FIRST')}<br />{t('MÄNG!', 'GAME!')}</strong></h1>
+          <p className="hero-description">{t('Üks nädalavahetus. Uued tiimikaaslased. Sinu mäng.', 'One weekend. New teammates. Your game.')}<br />{t('Võta kaasa uudishimu. Ülejäänu õpime koos.', 'Bring your curiosity. We’ll figure out the rest together.')}</p>
+          <div className="hero-buttons"><RegistrationButton hero /><a className="text-link" href="#about">{t('Mis siin toimub?', 'What’s a game jam?')} <FiArrowDown /></a></div>
+          <p className="hero-note">{t('Algajad oodatud', 'Beginners welcome')} <span>✦</span> {t('Delta või veebis', 'Delta or online')}</p>
+        </div>
+        <div className="hero-art">
+          <span className="sticker welcome-sticker">{t('KOGEMUS POLE', 'NO EXPERIENCE')}<br />{t('VAJALIK!', 'NEEDED!')}</span>
+          <button className="jam-logo" onClick={() => setBoop(v => v + 1)} aria-label={t('Pane logo hüppama', 'Make the logo jump')}>
+            <svg className="logo-triangle" viewBox="0 0 500 500" aria-hidden="true"><path d="M32 166 L449 35 Q463 30 456 49 L329 460 Q325 478 311 460 L27 190 Q15 177 32 166 Z" fill="none" stroke="currentColor" strokeWidth="32" strokeLinejoin="round" /><path d="M25 164 L459 24 L326 479 Z M37 182 L446 41 L315 458 Z" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
+            <span className="logo-words" key={boop}><span className="logo-ut">UT</span><span className="logo-game">GAME</span><span className="logo-jam">JAM</span></span>
+            <span className="logo-year">20<br />26</span>
+          </button>
+          <div className="date-sticker sketch-frame"><span className="date-big">9–11 {t('OKT', 'OCT')}</span><span className="date-place"><FiMapPin /> {t('DELTA VÕI VEEBIS', 'DELTA OR ONLINE')}</span><span>Narva mnt 18, Tartu · 2026</span></div>
+          <span className="art-star" aria-hidden="true">✳</span>
+        </div>
+      </div>
+      <div className="hero-bottom wrap"><a href="#about" className="scroll-hint"><FiArrowDown /> {t('KERIME EDASI', 'SCROLL TO EXPLORE')}</a><button className="motion-button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? <FiPlay /> : <FiPause />}{paused ? t('Lülita liikumine sisse', 'Enable motion') : t('Peata liikumine', 'Pause motion')}</button></div>
+    </section>
+    <div className="ticker" aria-hidden="true"><div className="ticker-track">{[0, 1, 2, 3].map(i => <span key={i}>{t('IDEE → TIIM → MÄNG', 'IDEA → TEAM → GAME')} <FaGamepad /> 9–11 {t('OKTOOBER', 'OCTOBER')} 2026 <span>✳</span> {t('SINU ESIMENE MÄNG ALGAB SIIT', 'YOUR FIRST GAME STARTS HERE')} <span>✳</span> </span>)}</div></div>
+    <div className="countdown-section wrap"><div><p className="eyebrow">{t('JÄRGMINE SEIKLUS', 'THE NEXT ADVENTURE')}</p><h2>{diff > 0 ? t('Kohtume oktoobris.', 'See you in October.') : now < new Date(EVENT_END).getTime() ? t('Mängujämm on käimas!', 'The jam is on!') : t('Aitäh, mängutegijad!', 'Thank you, game makers!')}</h2><p className="countdown-caption">{t('9.–11. oktoober 2026 · Eesti aeg', '9–11 October 2026 · Estonian time')}</p></div>{diff > 0 && <div className="countdown" role="timer" aria-label={t('9. oktoobrini jäänud aeg', 'Time until October 9')}>{units.map((value, i) => <div className="time-unit" key={labels[i]}><strong>{String(value).padStart(2, '0')}</strong><span>{labels[i]}</span></div>)}</div>}</div>
+  </>
 }
