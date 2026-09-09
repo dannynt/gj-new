@@ -43,6 +43,5 @@ export default function OfficialLogo() {
       const radius = 125 + (i % 3) * 38
       return <i key={i} style={{ '--burst-x': Math.cos(angle) * radius + 'px', '--burst-y': Math.sin(angle) * radius + 'px', '--burst-turn': (i * 75) + 'deg', '--burst-color': ['#ff591f', '#0069b0', '#ffffff'][i % 3] } as CSSProperties} />
     })}</div>}
-    <span className="logo-play-hint">{t('psst… klõpsa logol', 'psst… click the logo')} <span aria-hidden="true">↗</span></span>
   </div>
 }
