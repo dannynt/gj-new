@@ -16,13 +16,15 @@ try {
   assert.equal(Date.parse(EVENT_DATE), Date.parse('2026-10-08T21:00:00Z'))
   const { default: App } = await server.ssrLoadModule('/src/App.tsx')
   for (const lang of ['et', 'en']) {
-    globalThis.window = { location: { search: '?lang=' + lang } }
+    globalThis.window = { location: { search: '?lang=' + lang }, addEventListener() {}, removeEventListener() {} }
     Date.now = () => opening - 1
     const closed = renderToStaticMarkup(React.createElement(App))
     assert.ok(closed.includes(lang === 'et' ? 'AVANEB 14. SEPTEMBRIL' : 'OPENS 14 SEPTEMBER'))
     assert.ok(!closed.includes('href="https://forms.gle/'))
     assert.ok(closed.includes(lang === 'et' ? 'ESIMENE' : 'FIRST'))
     assert.ok(closed.includes('jam-spring-2026.jpg'))
+    assert.ok(closed.includes('src="/img/ut-game-jam.png"'))
+    assert.ok(closed.includes('photo-wall'))
     assert.ok(closed.includes('“Signal”'))
     assert.ok(closed.includes('9–11 ' + (lang === 'et' ? 'OKT' : 'OCT')))
     for (const match of closed.matchAll(/(?:src|href)="(\/[^"?]+)"/g)) {
