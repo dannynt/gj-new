@@ -6,8 +6,7 @@ Tartu Ülikooli Mängujämmi veebileht, mis on loodud React, Vite ja Chakra UI a
 
 - Event: **9–11 October 2026**, Delta Centre in Tartu and online.
 - The page supports Estonian and English; `?lang=et` / `?lang=en` overrides the saved language preference.
-- Registration opens **14 September 2026 at 00:00 Europe/Tallinn**. All registration controls use the same opening rule, and open automatically while the page remains visible.
-- **TODO before 14 September:** replace the previous Google Form URL in `src/event.ts`, or set `VITE_REGISTRATION_URL` and rebuild. The previous link is intentionally retained until the new one is supplied.
+- Registration opened **14 September 2026 at 00:00 Europe/Tallinn**. All registration controls use the same opening rule and link to the October 2026 registration form.
 - The countdown targets the start of 9 October in Estonia, not an unconfirmed opening ceremony time. October session times are marked as forthcoming.
 - The archive now includes [TÜ Mängujämm 2026](https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2026/) (17–19 April, 74 participants, 15 teams, theme: Signal). Earlier archive entries are retained.
 - Motion: the original scrolling photo wall is restored. The supplied official logo floats, tilts with the pointer and springs with confetti on click/tap. Sections reveal on scroll, countdown digits flip, and interactive cards respond with spring-like easing. Motion can be paused; the OS reduced motion preference is the default, with an explicit enable override.

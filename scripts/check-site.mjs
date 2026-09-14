@@ -32,7 +32,7 @@ try {
     }
     Date.now = () => opening
     const opened = renderToStaticMarkup(React.createElement(App))
-    assert.equal((opened.match(/href="https:\/\/forms.gle\/RHBXeyshtYZ1kqTX6"/g) || []).length, 3)
+    assert.equal((opened.match(/href="https:\/\/forms.gle\/egmbFffaXqaTXfmF9"/g) || []).length, 3)
     assert.ok(!opened.includes('registration-pending'))
   }
   Date.now = () => Date.parse('2026-10-09T09:00:00Z')
