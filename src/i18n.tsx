@@ -10,7 +10,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language
     document.title = language === 'et' ? 'TÜ Mängujämm 2026 · 9.–11. oktoober' : 'UT Game Jam 2026 · 9–11 October'
-    document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'et' ? 'Tule ja tee oma esimene mäng! TÜ Mängujämm 9.–11. oktoobril 2026 Delta keskuses Tartus ja veebis. Kõik oskustasemed on oodatud.' : 'Come and make your first game! UT Game Jam, 9–11 October 2026 at Delta in Tartu and online. All experience levels welcome.')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'et' ? 'TÜ Mängujämm 9.–11. oktoobril 2026 Delta keskuses Tartus ja veebis. Registreerimine on lõppenud.' : 'UT Game Jam, 9–11 October 2026 at Delta in Tartu and online. Registration is closed.')
     try { localStorage.setItem('jam-language', language) } catch { /* Storage is optional. */ }
     const url = new URL(window.location.href)
     url.searchParams.set('lang', language)
