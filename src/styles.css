@@ -14,9 +14,9 @@
 @media(max-width:360px){.partner-logos .partner-logo-ati img{width:165px}.partner-logos .partner-logo-cgvr img{width:75px}.partner-logos{gap:20px}.footer-contact{flex-wrap:wrap;gap:16px}.hero h1 strong{font-size:15.5vw}.hero-art{max-width:280px}.jam-logo{max-width:280px}.logo-game{font-size:4.8rem}.logo-jam{font-size:5.5rem}.hero-copy>.eyebrow{letter-spacing:0}}
 
 /* Organiser logos keep their official colours and wrap on smaller screens. */
-.footer-organisers{flex:1;min-width:0}.footer-organisers>h3{color:#a4afb6;font-family:Inter,sans-serif;font-size:.875rem;margin-bottom:20px}.partner-logos{flex-wrap:wrap;gap:24px}.partner-logos a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.partner-logos .partner-logo-official{height:92px;padding:10px;background:#fff}.partner-logos .partner-logo-official img{filter:none;display:block;width:auto;height:72px;max-width:170px;object-fit:contain}.registration-closed small{font-size:.875rem;font-weight:600}.footer-contact{flex-shrink:0}
+.footer-organisers{flex:1;min-width:0}.footer-organisers>h3{color:#a4afb6;font-family:Inter,sans-serif;font-size:.875rem;margin-bottom:20px}.partner-logos{flex-wrap:wrap;gap:24px}.partner-logos a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.partner-logos .partner-logo-official{height:92px;padding:0;background:transparent}.partner-logos .partner-logo-official img{filter:none;display:block;width:auto;height:72px;max-width:170px;object-fit:contain}.registration-closed small{font-size:.875rem;font-weight:600}.footer-contact{flex-shrink:0}
 @media(max-width:900px){.footer-bottom{align-items:flex-start}.partner-logos{gap:20px}}
-@media(max-width:580px){.footer-organisers{width:100%}.partner-logos{gap:20px}.partner-logos .partner-logo-official{height:88px;padding:8px}.partner-logos .partner-logo-official img{height:72px;max-width:160px}}
+@media(max-width:580px){.footer-organisers{width:100%}.partner-logos{gap:20px}.partner-logos .partner-logo-official{height:88px;padding:0}.partner-logos .partner-logo-official img{height:72px;max-width:160px}}
 
 .partner-logos .partner-logo-erm{background:transparent;padding:0}.partner-logos .partner-logo-erm img{width:190px;max-width:190px;height:auto}
 @media(max-width:580px){.partner-logos .partner-logo-erm img{width:170px;max-width:170px}}
