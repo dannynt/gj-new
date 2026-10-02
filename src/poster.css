@@ -32,7 +32,7 @@ body { background: #070809 !important; }
 .poster-date { animation: side-left .85s .3s cubic-bezier(.2,.8,.2,1.15) both; }
 .poster-register { animation: side-right .85s .45s cubic-bezier(.2,.8,.2,1.15) both; }
 .poster-hero .hero-art { width: 100%; min-height: 0; align-self: center; margin: 0; max-width: none; perspective: 950px; }
-.official-logo-stage { position: relative; width: 100%; padding: 18px 0 30px; perspective: 900px; animation: logo-arrive 1.15s .15s cubic-bezier(.16,.85,.2,1.15) both; }
+.official-logo-stage { position: relative; width: 90%; margin-inline: auto; padding: 18px 0 30px; perspective: 900px; animation: logo-arrive 1.15s .15s cubic-bezier(.16,.85,.2,1.15) both; }
 .logo-idle { animation: logo-hover 5s ease-in-out infinite; }
 .official-logo-button { display: block; width: 100%; background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transform-style: preserve-3d; }
 .official-logo-image { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 14px 9px #0009); user-select: none; }

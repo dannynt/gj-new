@@ -24,7 +24,7 @@ const glowPulse = keyframes`
 `
 
 // Google Forms URL - replace with your actual form URL
-const GOOGLE_FORM_URL = 'https://forms.gle/YOUR_FORM_ID'
+const GOOGLE_FORM_URL = 'https://forms.gle/2JpudemhUd1YYxNM7
 
 // Target date: April 17, 2026 at 19:30
 const TARGET_DATE = new Date('2026-04-17T19:30:00')
