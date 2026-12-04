@@ -1,7 +1,7 @@
 {
   "name": "game-jam-website",
   "version": "1.0.0",
-  "description": "University of Tartu Game Jam 2026 Website",
+  "description": "University of Tartu Pro Game Jam 2027 Website",
   "type": "module",
   "scripts": {
     "dev": "vite",

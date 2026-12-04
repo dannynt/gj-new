@@ -1,30 +1,19 @@
-# TÜ Mängujamm Veebileht
+# UT Pro Game Jam website
 
-Tartu Ülikooli Mängujämmi veebileht, mis on loodud React, Vite ja Chakra UI abil.
+The English-language event site is built with React and Vite. UT Pro Game Jam 2027 takes place on **22–24 January 2027** at the Delta Centre in Tartu and online.
 
-## October 2026 update
+## Registration
 
-- Event: **9–11 October 2026**, Delta Centre in Tartu and online.
-- The page supports Estonian and English; `?lang=et` / `?lang=en` overrides the saved language preference.
-- Registration is **closed**. All three registration controls show the closed status in Estonian and English; the form link stays disabled at all dates through `REGISTRATION_CLOSED` in `src/event.ts`.
-- The organiser row includes the official i-Game logo from its [press kit](https://igameproject.eu/useful-material/press-kit/) and the bilingual Estonian National Museum logo from its [media kit](https://www.erm.ee/tutvu-meiega/meediakomplekt/sumboolika/).
-- The countdown targets the start of 9 October in Estonia, not an unconfirmed opening ceremony time. October session times are marked as forthcoming.
-- The archive now includes [TÜ Mängujämm 2026](https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2026/) (17–19 April, 74 participants, 15 teams, theme: Signal). Earlier archive entries are retained.
-- Motion: the original scrolling photo wall is restored. The supplied official logo floats, tilts with the pointer and springs with confetti on click/tap. Sections reveal on scroll, countdown digits flip, and interactive cards respond with spring-like easing. Motion can be paused; the OS reduced motion preference is the default, with an explicit enable override.
-- Run `npm run build` for the production build and `node scripts/check-site.mjs` for the language, asset, event-state and closed-registration checks.
+Registration opens on **21 December 2026**. Set `VITE_REGISTRATION_URL` to the 2027 form URL in the build environment or in `.env.local`. Once the date arrives, the site displays the registration link if configured. The site uses the start of the announced date in Tallinn for registration and for the event countdown. Update the times in `src/event.ts` when the organisers announce exact times.
 
-## Omadused
+## Archive
 
-- 🎨 Must taust, plakati sinised raamid ja oranžid aktsendid (stiil põhineb ametlikul plakatil)
-- 📱 Täielikult kohanduv disain
-- ✨ Mängulised CSS-animatsioonid koos liikumise peatamise võimalusega
-- 🔤 Fredoka One font pealkirjadele
-
+Archive entries live in `src/data/pastJams.ts`, newest first. The three most recent entries appear by default and the full list can be expanded. Entries link directly to the [CGVR Lab game jam reports](https://cgvr.cs.ut.ee/category/event/game-jams/).
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20.19+ or 22.12+ installed
 - npm or yarn
 
 ### Installation
@@ -45,7 +34,7 @@ npm run preview
 
 ## Google Sheets Integration
 
-The registration form can send data directly to a Google Sheet. Here's how to set it up:
+The optional standalone registration form component can send data directly to a Google Sheet. Here's how to set it up:
 
 ### Step 1: Create a Google Sheet
 
@@ -144,31 +133,9 @@ If you prefer to use an existing Google Form, you can also embed it directly:
 
 ## Customization
 
-### Changing Colors
+The main site palette and typography are in `src/styles.css`. The hero uses the supplied 2027 poster at `public/img/pro-game-jam-2027.png`.
 
-The color palette is defined in `src/theme.ts`. The main colors are:
-
-```typescript
-jam: {
-  cyan: '#5CE1E6',      // Primary accent color
-  cyanLight: '#7EEEF2', // Lighter variant
-  cyanDark: '#3ABCC0',  // Darker variant
-  dark: '#0A0A0A',      // Background
-  panel: '#1A1A2E',     // Card/panel background
-  panelLight: '#252545', // Lighter panel
-  white: '#FFFFFF',
-  gray: '#8B8B8B',
-}
-```
-
-### Changing Fonts
-
-The website uses Google Fonts:
-- **Headings**: Fredoka One (bold, playful)
-- **Body**: Inter (clean, readable)
-
-You can change these in `index.html` and `src/theme.ts`.
-
+Run `node scripts/check-site.mjs` to verify the event states, archive and local assets.
 ## Project Structure
 
 ```

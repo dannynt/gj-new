@@ -2,8 +2,10 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 
 const MotionContext = createContext({ enabled: true, toggle: () => {} })
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const [systemReduced, setSystemReduced] = useState(false)
-  const [override, setOverride] = useState<boolean | null>(true)
+  const [systemReduced, setSystemReduced] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [override, setOverride] = useState<boolean | null>(null)
   const enabled = override ?? !systemReduced
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')

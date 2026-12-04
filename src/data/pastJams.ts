@@ -1,26 +1,53 @@
-export const pastJams = [
+type PastJam = {
+  title: string
+  date: string
+  participants?: string
+  teams: number
+  theme: string
+  url: string
+  image: string
+}
+
+export const pastJams: PastJam[] = [
+  {
+    title: 'UT Game Jam 2026',
+    date: '9–11 October 2026',
+    teams: 22,
+    theme: 'Ghost in the Machine',
+    url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2026/',
+    image: '/img/jam-autumn-2026.webp',
+  },
+  {
+    title: 'UT Game Jam 2026',
+    date: '17–19 April 2026',
+    participants: '74',
+    teams: 15,
+    theme: 'Signal',
+    url: 'https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2026/',
+    image: '/img/jam-spring-2026.jpg',
+  },
   {
     title: 'UT Pro Game Jam 2026',
-    date: 'Jaanuar 2026',
-    participants: 100,
+    date: 'January 2026',
+    participants: '100+',
     teams: 23,
     theme: 'Patterns',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-pro-game-jam-2026/',
-    image: 'https://cgvr.cs.ut.ee/wp-content/uploads/2026/02/DSC4954_0_processed-1024x681.jpg',
+    image: '/img/jam-pro-2026.webp',
   },
   {
     title: 'UT Game Jam 2025',
-    date: 'Oktoober 2025',
-    participants: 100,
+    date: 'October 2025',
+    participants: '100+',
     teams: 26,
     theme: 'Collector',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2025/',
     image: 'https://cgvr.cs.ut.ee/wp-content/uploads/2025/10/DSC4360_0_processed-1024x681.jpg',
   },
   {
-    title: 'TÜ Mängujämm 2025',
-    date: 'Aprill 2025',
-    participants: 80,
+    title: 'UT Game Jam 2025',
+    date: 'April 2025',
+    participants: '80+',
     teams: 19,
     theme: 'Depths',
     url: 'https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2025/',
@@ -28,8 +55,8 @@ export const pastJams = [
   },
   {
     title: 'UT Pro Game Jam 2025',
-    date: 'Jaanuar 2025',
-    participants: 63,
+    date: 'January 2025',
+    participants: '63',
     teams: 17,
     theme: 'Estonian mythology / Bubble',
     url: 'https://cgvr.cs.ut.ee/ut-pro-game-jam-2025/',
@@ -37,17 +64,17 @@ export const pastJams = [
   },
   {
     title: 'UT Game Jam 2024',
-    date: 'Oktoober 2024',
-    participants: 83,
+    date: 'October 2024',
+    participants: '83',
     teams: 16,
     theme: 'Ludum Dare 56',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2024/',
     image: 'https://cgvr.cs.ut.ee/wp-content/uploads/2024/10/DSC1988-1024x681.png',
   },
   {
-    title: 'TÜ Mängujämm 2024',
-    date: 'Aprill 2024',
-    participants: 53,
+    title: 'UT Game Jam 2024',
+    date: 'April 2024',
+    participants: '53',
     teams: 13,
     theme: 'Summoning',
     url: 'https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2024/',
@@ -55,8 +82,8 @@ export const pastJams = [
   },
   {
     title: 'UT Pro Game Jam 2024',
-    date: 'Jaanuar 2024',
-    participants: 70,
+    date: 'January 2024',
+    participants: '70',
     teams: 16,
     theme: 'Future is Past / Make me laugh',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-pro-game-jam-2024/',
@@ -64,17 +91,17 @@ export const pastJams = [
   },
   {
     title: 'UT Game Jam 2023',
-    date: 'Oktoober 2023',
-    participants: 62,
+    date: 'October 2023',
+    participants: '62',
     teams: 14,
     theme: 'Limited Space',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2023/',
     image: 'https://cgvr.cs.ut.ee/wp-content/uploads/2023/10/GameJam23_Autumn_DSC1005-1024x683.jpg',
   },
   {
-    title: 'TÜ Mängujämm 2023',
-    date: 'Aprill 2023',
-    participants: 42,
+    title: 'UT Game Jam 2023',
+    date: 'April 2023',
+    participants: '42',
     teams: 12,
     theme: 'Delivery',
     url: 'https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2023/',
@@ -82,8 +109,8 @@ export const pastJams = [
   },
   {
     title: 'UT Pro Game Jam 2023',
-    date: 'Veebruar 2023',
-    participants: 63,
+    date: 'February 2023',
+    participants: '63',
     teams: 19,
     theme: 'You must die / Roots',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-pro-game-jam-2023/',
@@ -91,17 +118,17 @@ export const pastJams = [
   },
   {
     title: 'UT Game Jam 2022',
-    date: 'Oktoober 2022',
-    participants: 50,
+    date: 'October 2022',
+    participants: '50',
     teams: 11,
     theme: 'Every 10 Seconds',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2022/',
     image: 'https://cgvr.cs.ut.ee/wp-content/uploads/2022/10/featured-1024x683.jpg',
   },
   {
-    title: 'TÜ Mängujämm 2022',
-    date: 'Aprill 2022',
-    participants: 62,
+    title: 'UT Game Jam 2022',
+    date: 'April 2022',
+    participants: '62',
     teams: 14,
     theme: 'Delay the Inevitable',
     url: 'https://cgvr.cs.ut.ee/tartu-ulikooli-mangujamm-2022/',
@@ -109,8 +136,8 @@ export const pastJams = [
   },
   {
     title: 'UT Pro Game Jam 2022',
-    date: 'Jaanuar 2022',
-    participants: 39,
+    date: 'January 2022',
+    participants: '39',
     teams: 11,
     theme: 'Duality / GGJ 2022',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-pro-game-jam-2022/',
@@ -118,8 +145,8 @@ export const pastJams = [
   },
   {
     title: 'UT Game Jam 2021',
-    date: 'Oktoober 2021',
-    participants: 44,
+    date: 'October 2021',
+    participants: '44',
     teams: 9,
     theme: 'Unstable',
     url: 'https://cgvr.cs.ut.ee/university-of-tartu-game-jam-2021/',
